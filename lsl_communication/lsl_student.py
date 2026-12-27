@@ -28,7 +28,7 @@ class ArduinoStudent:
         
         # Crear el outlet
         self.outlet = StreamOutlet(info)
-        print("Stream LSL 'ArduinoCommands' creado")
+        print("Stream LSL 'ArduinoCommands3' creado")
         
     def setup_gui(self):
         # Frame para estado de LSL
@@ -36,7 +36,7 @@ class ArduinoStudent:
         frame_estado.pack(pady=10, padx=10, fill="both")
         
         # Etiqueta de estado
-        self.lbl_estado = ttk.Label(frame_estado, text="Stream LSL activo: ArduinoCommands")
+        self.lbl_estado = ttk.Label(frame_estado, text="Stream LSL activo: ArduinoCommands3")
         self.lbl_estado.pack(pady=5)
         
         # Frame para enviar comandos
