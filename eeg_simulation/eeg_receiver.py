@@ -1,5 +1,5 @@
 import numpy as np
-from pylsl import StreamInlet, resolve_stream
+from pylsl import StreamInlet, resolve_byprop
 import time
 import threading
 import tkinter as tk
@@ -71,7 +71,7 @@ class EEGReceiver:
     def receive_data(self):
         # Buscar stream EEG
         print("Buscando stream LSL 'SimulatedEEG'...")
-        streams = resolve_stream('name', 'SimulatedEEG')
+        streams = resolve_byprop('name', 'SimulatedEEG', timeout=10)
         
         if not streams:
             print("No se encontró el stream LSL")
