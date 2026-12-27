@@ -2,7 +2,7 @@ import serial
 import serial.tools.list_ports
 import tkinter as tk
 from tkinter import ttk, messagebox
-from pylsl import StreamInlet, resolve_stream
+from pylsl import StreamInlet, resolve_byprop
 import threading
 
 # Variables globales
@@ -34,7 +34,7 @@ def receive_lsl_data():
     global inlet, arduino
     
     print("Buscando stream LSL 'ArduinoCommands3'...")
-    streams = resolve_stream('name', 'ArduinoCommands6')
+    streams = resolve_byprop('name', 'ArduinoCommands3', timeout=10)
     
     if not streams:
         print("No se encontró el stream LSL")
