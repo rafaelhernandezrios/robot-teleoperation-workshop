@@ -47,7 +47,7 @@ class ArduinoStudent:
         if not self.connected:
             try:
                 self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                self.socket.connect(('192.168.0.47', 5555))
+                self.socket.connect(('127.0.0.1', 5555))
                 self.connected = True
                 self.btn_conectar.config(text="Desconectar")
                 self.btn_enviar.config(state="normal")
