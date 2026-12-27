@@ -1,4 +1,14 @@
-# Workshop 3 - Teleoperation
+# Robot teleoperation workshop
+
+**Start with synthetic signals.** The examples use TCP sockets and Lab Streaming Layer (LSL). Only the Arduino exercises require hardware. Open two terminals in the repository root and activate the same environment in each. Run one socket exercise at a time because they share localhost port 5555.
+
+| Exercise | First terminal | Second terminal | Expected result |
+| --- | --- | --- | --- |
+| TCP chat | `python socket_communication/master.py` | `python socket_communication/student.py` | Send a message from the student and reply from the server. |
+| Synthetic LSL | `python lsl_communication/producer.py` | `python lsl_communication/consumer.py` | Timestamps and eight simulated values per sample. |
+| EEG display | `python eeg_simulation/eeg_simulator.py` | `python eeg_simulation/eeg_receiver.py` | A chart of the SimulatedEEG stream. |
+
+Stop both scripts before changing exercises. The LSL examples use network discovery. Start the producer first and use a trusted classroom network. Start the Arduino LSL sender before starting discovery on the receiver. No participant recordings are needed.
 
 This project implements a teleoperation system that enables communication between devices using different protocols (sockets and LSL - Lab Streaming Layer) and connection with Arduino for hardware control.
 
@@ -33,7 +43,7 @@ This project contains several scripts that implement different communication met
 
 To run these scripts, you will need:
 
-- Python 3.7 or higher
+- Python 3.10 or later with Tkinter (check with `python -m tkinter`) and a liblsl runtime for the LSL exercises
 - Libraries listed in `requirements.txt`
 - Arduino (optional, for hardware control)
 
@@ -42,6 +52,14 @@ To run these scripts, you will need:
 ### Setting up a Virtual Environment
 
 It's recommended to use a virtual environment to avoid conflicts with other Python packages:
+
+#### On macOS or Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 #### On Windows:
 
@@ -88,16 +106,16 @@ It's recommended to use a virtual environment to avoid conflicts with other Pyth
 
 ### LSL Communication
 
-1. Start the LSL server:
+1. Start the receiver interface:
    ```
    python lsl_communication/lsl_master.py
    ```
-2. Select the COM port and baudrate to connect with Arduino
-3. Start the LSL client:
+2. Leave the receiver disconnected until the sender is running.
+3. Start the LSL sender:
    ```
    python lsl_communication/lsl_student.py
    ```
-4. Send commands that will be forwarded to Arduino.
+4. Start the ArduinoCommands3 stream, then connect the receiver to the appropriate serial port. Test with a non-actuating serial monitor before using hardware.
 
 ### EEG Simulation with LSL
 
